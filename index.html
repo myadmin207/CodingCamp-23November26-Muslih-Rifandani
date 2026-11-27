@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense & Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h3>Expense & Budget <span>Visualizer</span></h3>
+        <button id="tombolDarkMode" class="tombol-dark-mode">🌙 Dark Mode</button>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="container">
+        
+        <!-- BAGIAN KARTU STATISTIK -->
+        <section class="kartu-statistik">
+            <!-- Total Pengeluaran -->
+            <div class="kartu kartu-total">
+                <h3>Total Pengeluaran</h3>
+                <p id="totalPengeluaran" class="nilai-total">Rp 0</p>
+                <small>Semua transaksi</small>
+            </div>
+
+            <!-- Monthly Summary -->
+            <div class="kartu kartu-bulanan">
+                <h3>Bulan Ini</h3>
+                <p id="totalBulanan" class="nilai-total">Rp 0</p>
+                <small id="jumlahTransaksiBulanan">0 transaksi</small>
+                <small id="kategoriTerbesar">-</small>
+            </div>
+        </section>
+
+        <!-- BAGIAN FORM INPUT -->
+        <section class="bagian-form">
+            <h2>Tambah Pengeluaran</h2>
+            <form id="formPengeluaran" class="form-input">
+                <div class="form-group">
+                    <label for="namaBarang">Nama Pengeluaran:</label>
+                    <input type="text" id="namaBarang" placeholder="Makan siang, bensin, tiket bioskop..." required>
+                    <small id="errorNama" class="pesan-error"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="nominalBarang">Nominal (Rp):</label>
+                    <input type="number" id="nominalBarang" placeholder="15000" min="1" required>
+                    <small id="errorNominal" class="pesan-error"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="kategoriBarang">Kategori:</label>
+                    <select id="kategoriBarang" required>
+                        <option value="">-- Pilih Kategori --</option>
+                        <option value="Makanan">Makanan</option>
+                        <option value="Transportasi">Transportasi</option>
+                        <option value="Hiburan">Hiburan</option>
+                    </select>
+                    <small id="errorKategori" class="pesan-error"></small>
+                </div>
+
+                <button type="submit" class="tombol tombol-tambah">Tambahkan Transaksi</button>
+            </form>
+            <div id="pesanValidasi" class="pesan-validasi"></div>
+        </section>
+
+        <!-- BAGIAN SORTING DAN DAFTAR TRANSAKSI -->
+        <section class="bagian-transaksi">
+            <h2>Daftar Transaksi</h2>
+            
+            <div class="sorting-container">
+                <label for="urutanTransaksi">Urutkan:</label>
+                <select id="urutanTransaksi" class="select-sorting">
+                    <option value="terbaru">Terbaru</option>
+                    <option value="terlama">Terlama</option>
+                    <option value="terbesar">Nominal Terbesar</option>
+                    <option value="terkecil">Nominal Terkecil</option>
+                </select>
+            </div>
+
+            <div id="daftarTransaksiContainer" class="daftar-transaksi">
+                <p class="pesan-kosong">Belum ada transaksi. Mulai dengan menambahkan transaksi baru!</p>
+            </div>
+        </section>
+
+        <!-- BAGIAN PIE CHART -->
+        <section class="bagian-chart">
+            <h2>Visualisasi Pengeluaran per Kategori</h2>
+            <div class="chart-container">
+                <canvas id="pieChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SCRIPT CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SCRIPT APLIKASI -->
+    <script src="js/script.js"></script>
+</body>
+</html>
